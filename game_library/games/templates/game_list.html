@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека видеоигр - Главная</title>
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="uk-navbar-container uk-margin" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="/">🎮 Библиотека Игр</a>
+        </div>
+        <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav">
+                <li class="uk-active"><a href="/">Главная</a></li>
+                <li><a href="/search/">Расширенный поиск</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="uk-container">
+        <h1>Каталог видеоигр</h1>
+
+        <!-- Форма простого поиска -->
+        <form method="get" class="uk-margin-medium">
+            <div class="uk-inline uk-width-1-1">
+                <span class="uk-form-icon" uk-icon="icon: search"></span>
+                <input class="uk-input" type="text" name="q" placeholder="Поиск по названию, описанию или разработчику..." value="{{ query|default_if_none:'' }}">
+            </div>
+            <button class="uk-button uk-button-primary uk-margin-small-top" type="submit">Найти</button>
+            {% if query %}
+                <a class="uk-button uk-button-default uk-margin-small-top" href="/">Сбросить</a>
+            {% endif %}
+        </form>
+
+        <!-- Сетка с карточками игр -->
+        <div class="uk-child-width-1-2@s uk-child-width-1-3@m uk-grid-match" uk-grid>
+            {% for game in games %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+                    <h3 class="uk-card-title">{{ game.title }}</h3>
+                    <p><strong>Разработчик:</strong> {{ game.developer }}</p>
+                    <p><strong>Жанр:</strong> {{ game.get_genre_display }}</p>
+                    <p><strong>Платформа:</strong> {{ game.get_platform_display }}</p>
+                    <p><strong>Дата выхода:</strong> {{ game.release_date|date:"d.m.Y" }}</p>
+                    {% if game.description %}
+                        <p>{{ game.description|truncatewords:15 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="uk-width-1-1">
+                <div class="uk-alert-warning" uk-alert>
+                    <p>Игры не найдены.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- UIkit JS -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>
